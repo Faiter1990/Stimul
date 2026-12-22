@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --color-canvas: #f4f7f6;
+  --color-surface: #ffffff;
+  --color-ink: #13262f;
+  --color-muted: #5a6f76;
+  --color-line: #d8e2df;
+  --color-accent: #0f6e6a;
+  --color-accent-hover: #0b5855;
+  --color-accent-soft: #e6f2ee;
+  --color-lime-highlight: #d4ee6a;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp custom scrollbars for Windows desktop feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c5d1ce;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9fb2ad;
+}
+
+/* Mobile Android touch ergonomics & safe area utilities */
+@layer base {
+  button,
+  a,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheet-up 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet-up {
+    animation: none;
+  }
+}
+
+/* Official A4 Landscape Print Stylesheet */
+@page {
+  size: A4 landscape;
+  margin: 8mm;
+}
+
+@media print {
+  html,
+  body,
+  #root,
+  #root > div,
+  main {
+    display: block !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: Arial, "Segoe UI", sans-serif !important;
+    font-size: 7.5pt !important;
+    line-height: 1.2 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-sheet {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    max-width: none !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  .print-header {
+    padding: 0 0 5pt 0 !important;
+    background: #ffffff !important;
+    border: 0 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-meta-grid {
+    display: grid !important;
+    grid-template-columns: 1.35fr 1.2fr 1fr 0.7fr !important;
+    margin-top: 4pt !important;
+    border: 0.6pt solid #94a3b8 !important;
+    border-radius: 0 !important;
+  }
+
+  .print-meta-grid > div {
+    border-top: 0 !important;
+    border-left: 0.5pt solid #cbd5e1 !important;
+    padding: 2.5pt 5pt !important;
+  }
+
+  .print-meta-grid > div:first-child {
+    border-left: 0 !important;
+  }
+
+  .print-table-wrap {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    width: 100% !important;
+  }
+
+  .print-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: fixed !important;
+    font-size: 7.3pt !important;
+    line-height: 1.2 !important;
+  }
+
+  .print-table th,
+  .print-table td {
+    border: 0.55pt solid #475569 !important;
+    padding: 2.2pt 3.5pt !important;
+    vertical-align: top !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    color: #000000 !important;
+  }
+
+  .print-table td.print-group-cont-top {
+    border-top: none !important;
+  }
+
+  .print-table td.print-group-cont-bottom {
+    border-bottom: none !important;
+  }
+
+  .print-table thead th {
+    background-color: #0f6e6a !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    vertical-align: middle !important;
+    font-size: 7.2pt !important;
+    padding: 3pt 3pt !important;
+  }
+
+  .print-table thead {
+    display: table-header-group;
+  }
+
+  .print-table tbody {
+    display: table-row-group;
+  }
+
+  .print-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-group-cell {
+    background-color: #f8faf9 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-scored-row td:not(.print-group-cell) {
+    background-color: #f1f8f5 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-section-row {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-section-row td {
+    background-color: #e3efec !important;
+    border-left: 2.5pt solid #0f6e6a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-weight: 700 !important;
+    padding: 3pt 5pt !important;
+    font-size: 7.8pt !important;
+  }
+
+  .print-total-row td {
+    background-color: #eff4f3 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-weight: 700 !important;
+    padding: 2.5pt 4pt !important;
+  }
+
+  .print-signoff-row td {
+    background-color: #fafcfb !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    padding: 3.5pt 5pt !important;
+    font-size: 7pt !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-item-signoff-row td {
+    background-color: #fcfdfd !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    padding: 2pt 4pt !important;
+    font-size: 6.7pt !important;
+    color: #334155 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-grand-row td {
+    background-color: #e3efda !important;
+    border-top: 1.5pt solid #0f6e6a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-weight: 700 !important;
+    padding: 3.5pt 4pt !important;
+  }
+
+  .print-signatures {
+    margin-top: 8pt !important;
+    padding: 0 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-signatures-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10pt !important;
+    padding: 6pt 8pt !important;
+    border: 0.6pt solid #94a3b8 !important;
+    border-radius: 0 !important;
+  }
+}
+
+.print-only {
+  display: none;
+}

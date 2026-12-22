@@ -1,0 +1,10 @@
+{
+  "name": "Remix Стимул — учёт стимулирующих выплат",
+  "description": "Программа для сбора и проверки документов на стимулирующие выплаты педагогов, с образцами справок, авторасчётом баллов и выгрузкой сводной таблицы Excel и PDF. Работает локально на Windows и в браузере.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
